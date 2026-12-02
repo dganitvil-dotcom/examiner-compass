@@ -10,37 +10,37 @@
 /* VOICE: calm, clinical, an examiner's working desk.
    IDEA: a case file with a compass clipped to it; three needles = three core areas.
    PICTURE: the working tool itself, a small three-needle compass in the header.
-   COLOUR and TYPE: deep ink #1d2550 dominant, paper white, coral accent; area colours blue/amber/plum. Rubik titles, Assistant text.
-   LAYOUT: header + tabs; compass = three columns of criteria; cases = list beside a case file. */
+   COLOUR and TYPE: deep ink #1d2550, paper white, coral accent; area colours blue/amber/plum. Rubik + Assistant.
+   LAYOUT: header + tabs; compass = three columns; cases = list beside a case file. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f6f2,#11142a);--card:light-dark(#ffffff,#1a1f3b);--ink:light-dark(#1b2040,#e9ebf5);--mute:light-dark(#5d6380,#a3a8c4);
---line:light-dark(#e2e0d8,#2c3358);--hd:light-dark(#1d2550,#0b0e20);--acc:#e0573a;
+--line:light-dark(#e2e0d8,#2c3358);--hd:light-dark(#1d2550,#0b0e20);--acc:#e0573a;--field:light-dark(#fbfaf7,#141831);
 --sys:light-dark(#2563c9,#6fa0ff);--dia:light-dark(#b27606,#f0b443);--thr:light-dark(#8e3384,#da7fd0);
 --ok:light-dark(#18794e,#5fd49a);--part:light-dark(#a15c00,#f4b860);--no:light-dark(#b42318,#ff8a7a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Rubik,Assistant,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
 header{background:var(--hd);color:#fff;padding:22px max(5vw,16px) 0}
 .top{display:flex;gap:20px;align-items:center;max-width:1240px;margin:auto}
-.top h1{font-size:clamp(28px,4vw,40px)}.top p{margin:4px 0 0;color:#c7cbe6;max-width:60ch}
+.top h1{font-size:clamp(28px,4vw,40px)}.top p{margin:4px 0 0;color:#c7cbe6;max-width:62ch}
 .top svg{flex:none;width:92px;height:92px}
-nav{display:flex;gap:4px;max-width:1240px;margin:18px auto 0}
+nav{display:flex;gap:4px;max-width:1240px;margin:18px auto 0;flex-wrap:wrap}
 nav button{background:none;border:0;color:#c7cbe6;font:600 16px Assistant,sans-serif;padding:12px 18px;border-radius:10px 10px 0 0;cursor:pointer;min-height:44px}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 main{max-width:1240px;margin:auto;padding:26px max(5vw,16px) 60px}
 .note{font-size:14px;color:var(--mute);margin:0 0 16px}
 .warn{background:light-dark(#fff3e8,#3a2418);border:1px solid light-dark(#f3c9a8,#6a3c24);padding:10px 14px;border-radius:10px;font-size:15px;margin-bottom:16px}
+.okbox{background:light-dark(#eaf7f0,#13301f);border:1px solid light-dark(#b5e0c8,#2b6143);padding:10px 14px;border-radius:10px;font-size:15px;margin:12px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .area h2{font-size:21px;display:flex;align-items:center;gap:8px}
 .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
-textarea,input,select{font:16px/1.5 Assistant,sans-serif;color:var(--ink);background:light-dark(#fbfaf7,#141831);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea,input,select{font:16px/1.5 Assistant,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 textarea{resize:vertical;min-height:260px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 label{font-weight:600;font-size:15px;display:block;margin:12px 0 5px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Assistant,sans-serif;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Assistant,sans-serif;cursor:pointer;text-decoration:none}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.ink{background:var(--hd);border-color:var(--hd);color:#fff}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
@@ -53,8 +53,12 @@ label{font-weight:600;font-size:15px;display:block;margin:12px 0 5px}
 .chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
 .empty{padding:40px 20px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:14px}
 .case h2{font-size:clamp(24px,3vw,32px)}
-.casetext{white-space:pre-wrap;max-height:260px;overflow:auto;background:light-dark(#fbfaf7,#141831);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.casetext{white-space:pre-wrap;max-height:260px;overflow:auto;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:16px}
+.step{border-inline-start:4px solid var(--acc);padding-inline-start:14px}
+.step h4{margin:0 0 6px;font:700 16px Rubik,sans-serif}
+.step textarea{min-height:120px;font-size:14px}
 section.res{margin-top:22px}section.res h3{font-size:20px;margin:22px 0 10px}
 .verdict{display:flex;gap:16px;align-items:flex-start;border-inline-start:6px solid var(--acc)}
 .verdict .big{font:700 26px Rubik,sans-serif;white-space:nowrap}
@@ -65,14 +69,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 .q .qt{font:600 18px/1.45 Assistant,sans-serif;margin:6px 0}
 .q details{margin-top:8px}.q summary{cursor:pointer;font-weight:600;color:var(--mute);min-height:32px}
 .filters button{min-height:36px;font-size:14px}.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.prog{display:flex;align-items:center;gap:12px;padding:14px 16px}
-.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 0.9s linear infinite;flex:none}
-@keyframes s{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}}
 .modal{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:16px;z-index:9}
 .modal.on{display:grid}.modal .card{width:min(720px,100%);max-height:92vh;overflow:auto}
 pre{overflow-x:auto;white-space:pre-wrap}
-@media(max-width:900px){.grid3,.split,.opts{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px}
+@media(max-width:900px){.grid3,.split,.opts,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.top svg{width:64px;height:64px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -90,64 +91,73 @@ pre{overflow-x:auto;white-space:pre-wrap}
     </svg>
     <div>
       <h1>מצפן הבוחנת</h1>
-      <p>המצפן בשלושת תחומי הליבה, המקרים שהנבחנים הגישו, הערכה מקצועית ושאלות לבחינה.</p>
+      <p>מצפן בחינת ההתמחות בפסיכולוגיה חינוכית בשלושת תחומי הליבה, המקרים שהנבחנים הגישו, הערכה לפי שיטת הרמזור ושאלות לבחינה.</p>
     </div>
   </div>
   <nav role="tablist">
     <button role="tab" data-tab="cases" aria-selected="true">מקרים</button>
     <button role="tab" data-tab="compass" aria-selected="false">המצפן</button>
+    <button role="tab" data-tab="help" aria-selected="false">איך זה עובד</button>
   </nav>
 </header>
 
 <main>
   <div id="status" class="warn" hidden></div>
 
-  <!-- CASES -->
   <div id="v-cases">
     <div class="split">
       <aside>
-        <div class="row" style="margin-bottom:12px">
-          <button class="btn pri" id="newCase">+ מקרה חדש</button>
-        </div>
-        <div class="list" id="caseList"><div class="empty">טוען…</div></div>
+        <div class="row" style="margin-bottom:12px"><button class="btn pri" id="newCase">+ מקרה חדש</button></div>
+        <div class="list" id="caseList"></div>
       </aside>
-      <div id="caseView"><div class="empty">בחרי מקרה מהרשימה, או הוסיפי מקרה חדש.</div></div>
+      <div id="caseView"></div>
     </div>
   </div>
 
-  <!-- COMPASS -->
   <div id="v-compass" hidden>
-    <p class="note">הדביקי או העלי את קריטריוני המצפן לכל תחום. אפשר גם להעלות את המסמך המלא ולתת ל-Claude לחלק אותו לתחומים. כל שינוי נשמר אוטומטית. <span id="saveState"></span></p>
-    <div class="row" style="margin-bottom:16px">
-      <span class="btn ink file">העלאת מצפן מלא וחלוקה אוטומטית<input type="file" id="fullCompass" accept=".txt,.md,.docx,.pdf"></span>
-      <span class="meta">‎.docx · PDF · טקסט</span>
-      <button class="btn" id="loadOfficial">טעינת המצפן הרשמי – קיץ 2026</button>
-    </div>
-    <div id="splitProg"></div>
+    <p class="note">כאן מופיע המצפן לפי תחומים. אפשר לערוך כל תחום ישירות, והשינויים נשמרים בדפדפן הזה. <span id="saveState"></span></p>
+    <div class="row" style="margin-bottom:16px"><button class="btn" id="restore">שחזור המצפן הרשמי – קיץ 2026</button><span class="meta" id="restoreState"></span></div>
     <div class="grid3" id="areas"></div>
     <div class="card" style="margin-top:16px">
       <h2 style="font-size:20px">עקרונות משותפים לכל התחומים</h2>
-      <p class="note" style="margin:4px 0 0">למשל: אתיקה, עבודה עם הורים וצוות, רפלקציה, הדרכה, היבטים תרבותיים.</p>
-      <textarea id="c-general" style="min-height:140px" placeholder="אופציונלי"></textarea>
+      <textarea id="c-general" style="min-height:160px"></textarea>
+    </div>
+  </div>
+
+  <div id="v-help" hidden>
+    <div class="card" style="max-width:760px">
+      <h2 style="font-size:24px;margin-bottom:10px">איך זה עובד</h2>
+      <ol style="padding-inline-start:22px;margin:0">
+        <li><b>המצפן</b> כבר טעון לפי תחומים. אפשר לערוך אותו בלשונית "המצפן".</li>
+        <li><b>מקרה חדש:</b> מדביקים טקסט או מעלים קובץ (Word ‎.docx, PDF או טקסט) ובוחרים תחום.</li>
+        <li><b>ניתוח:</b> בוחרים מספר שאלות ודגש ולוחצים "העתקת הבקשה". הבקשה כוללת את המצפן, את המקרה ואת ההנחיות.</li>
+        <li>פותחים את <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, מדביקים ושולחים.</li>
+        <li>מעתיקים את כל התשובה של Claude, מדביקים אותה בחזרה כאן ולוחצים "הצגת הניתוח". הניתוח נשמר יחד עם המקרה.</li>
+      </ol>
+      <h3 style="font-size:19px;margin:20px 0 8px">איפה המידע נשמר</h3>
+      <p style="margin:0 0 8px">המקרים, הניתוחים והשינויים במצפן נשמרים <b>רק בדפדפן שבו את/ה עובד/ת</b>, במחשב הזה. שום דבר לא נשלח לשרת. מחיקת נתוני הגלישה תמחק גם אותם, ולכן כדאי לשמור גיבוי מדי פעם.</p>
+      <p style="margin:0 0 12px">מומלץ להעלות מקרים לאחר התממה, בלי שמות או פרטים מזהים של הילד, המשפחה והמוסד.</p>
+      <div class="row"><button class="btn ink" id="exportBtn">הורדת גיבוי</button><span class="btn file">שחזור מגיבוי<input type="file" id="importFile" accept=".json"></span><span class="meta" id="bkState"></span></div>
     </div>
   </div>
 </main>
+<footer class="meta">ההערכה והשאלות הן כלי עזר לבוחן/ת ואינן מחליפות שיקול דעת מקצועי.</footer>
 
 <div class="modal" id="modal"><div class="card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <h2 id="mTitle" style="font-size:24px">מקרה חדש</h2>
-  <p class="note" style="margin-top:6px">מומלץ להעלות מקרים לאחר התממה: בלי שמות, מוסדות או פרטים מזהים של הילד והמשפחה.</p>
+  <p class="note" style="margin-top:6px">מומלץ להעלות מקרים לאחר התממה: בלי שמות, מוסדות או פרטים מזהים.</p>
   <form id="caseForm">
     <div class="two">
       <div><label for="fExaminee">נבחן/ת (שם או כינוי)</label><input id="fExaminee" required></div>
       <div><label for="fArea">תחום</label><select id="fArea"><option value="systemic">מערכתי</option><option value="diagnostic">דיאגנוסטי</option><option value="therapy">טיפולי</option></select></div>
     </div>
-    <label for="fTitle">כותרת המקרה</label><input id="fTitle" placeholder="למשל: התערבות מערכתית בכיתה ה׳ סביב חרם" required>
+    <label for="fTitle">כותרת המקרה</label><input id="fTitle" required placeholder="למשל: התערבות מערכתית בכיתה ה׳ סביב חרם">
     <label for="fText">טקסט המקרה</label>
     <div class="row" style="margin-bottom:8px"><span class="btn file">העלאת קובץ<input type="file" id="fFile" accept=".txt,.md,.docx,.pdf"></span><span class="meta" id="fFileState">‎.docx · PDF · טקסט</span></div>
-    <textarea id="fText" required placeholder="הדביקי כאן את המקרה, או העלי קובץ"></textarea>
+    <textarea id="fText" required placeholder="הדביקו כאן את המקרה, או העלו קובץ"></textarea>
     <div class="row" style="margin-top:16px;justify-content:flex-end">
       <button type="button" class="btn" id="cancelCase">ביטול</button>
-      <button type="submit" class="btn pri" id="saveCase">שמירה</button>
+      <button type="submit" class="btn pri">שמירה</button>
     </div>
   </form>
 </div></div>
@@ -156,208 +166,162 @@ pre{overflow-x:auto;white-space:pre-wrap}
 {
 const AREAS={systemic:{name:'מערכתי',c:'var(--sys)'},diagnostic:{name:'דיאגנוסטי',c:'var(--dia)'},therapy:{name:'טיפולי',c:'var(--thr)'}};
 const KINDS=['הבהרה','העמקה','אתגור','רפלקציה','אינטגרציה'];
+const keys=['systemic','diagnostic','therapy','general'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let db=null,uid=null,sample=null,compass={systemic:'',diagnostic:'',therapy:'',general:''};
-let loadedOnce=false,cases=[],selId=null,editId=null,running=null,qFilter='';
-const dirty=new Set();
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+const status=m=>{const s=$('#status');s.hidden=!m;s.textContent=m||''};
+let compass=store.get('ec.compass',null),cases=store.get('ec.cases',[]),selId=null,editId=null,qFilter='';
+const saveCases=()=>{if(!store.set('ec.cases',cases))status('השמירה נכשלה: ייתכן שהאחסון בדפדפן מלא או חסום. הורידו גיבוי ומחקו מקרים ישנים.')};
 
-// ---------- tabs ----------
-function show(t){if(t!=='compass')t='cases';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$('#v-cases').hidden=t!=='cases';$('#v-compass').hidden=t!=='compass'}
+// tabs
+function show(t){if(!['compass','help'].includes(t))t='cases';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));for(const v of ['cases','compass','help'])$('#v-'+v).hidden=v!==t}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.tab;show(b.dataset.tab)});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
-const status=m=>{const s=$('#status');s.hidden=!m;s.textContent=m||''};
 
-// ---------- compass areas ----------
-$('#areas').innerHTML=Object.entries(AREAS).map(([k,a])=>`<div class="card area" style="--c:${a.c}">
-<h2><span class="dot"></span>${a.name}</h2>
-<div class="row" style="margin:10px 0"><span class="btn file">העלאת קובץ<input type="file" data-area="${k}" accept=".txt,.md,.docx,.pdf"></span><span class="meta" id="n-${k}"></span></div>
-<textarea id="c-${k}" placeholder="קריטריוני המצפן לתחום ה${a.name}"></textarea></div>`).join('');
-const keys=['systemic','diagnostic','therapy','general'];
+// compass
+$('#areas').innerHTML=Object.entries(AREAS).map(([k,a])=>`<div class="card area" style="--c:${a.c}"><h2><span class="dot"></span>${a.name}</h2>
+<div class="row" style="margin:10px 0"><span class="btn file">החלפה מקובץ<input type="file" data-area="${k}" accept=".txt,.md,.docx,.pdf"></span><span class="meta" id="n-${k}"></span></div>
+<textarea id="c-${k}"></textarea></div>`).join('');
+function fillCompass(){for(const k of keys)$('#c-'+k).value=compass?.[k]||'';counts()}
 function counts(){for(const k of keys.slice(0,3)){const v=$('#c-'+k).value.trim();$('#n-'+k).textContent=v?v.length.toLocaleString('he-IL')+' תווים':'ריק'}}
-let saveT=null;
-function queueSave(){$('#saveState').textContent='';clearTimeout(saveT);saveT=setTimeout(saveCompass,1200)}
-async function saveCompass(){
-  for(const k of keys)compass[k]=$('#c-'+k).value;
-  if(!db||!uid){$('#saveState').textContent='(לא נשמר: אין חיבור לאחסון)';return}
-  try{await db.doc(`data/users/${uid}/compass`).set({...compass,updatedAt:Date.now()});dirty.clear();$('#saveState').textContent='✓ נשמר'}
-  catch(e){$('#saveState').textContent='שגיאה בשמירה'}
-}
-for(const k of keys){const t=$('#c-'+k);t.addEventListener('input',()=>{dirty.add(k);counts();queueSave()})}
-document.querySelectorAll('input[data-area]').forEach(inp=>inp.onchange=async()=>{
-  const f=inp.files[0];if(!f)return;const k=inp.dataset.area;$('#n-'+k).textContent='קורא…';
-  try{$('#c-'+k).value=await readFile(f);dirty.add(k);counts();saveCompass()}catch(e){$('#n-'+k).textContent=e.message}
-  inp.value=''});
-counts();
+let saveT;
+function saveCompass(){compass={};for(const k of keys)compass[k]=$('#c-'+k).value;$('#saveState').textContent=store.set('ec.compass',compass)?'✓ נשמר':'השמירה נכשלה'}
+for(const k of keys)$('#c-'+k).addEventListener('input',()=>{counts();$('#saveState').textContent='';clearTimeout(saveT);saveT=setTimeout(saveCompass,800)});
+async function loadOfficial(){
+  try{const r=await fetch('compass-2026.json',{cache:'no-cache'});if(!r.ok)throw 0;compass=await r.json();store.set('ec.compass',compass);fillCompass();return true}
+  catch{status('טעינת המצפן הרשמי נכשלה. רעננו את הדף, או הדביקו את המצפן ידנית.');return false}}
+$('#restore').onclick=async()=>{if($('#restore').dataset.sure!=='1'){$('#restore').dataset.sure='1';$('#restoreState').textContent='לחיצה נוספת תחליף את כל השינויים שלך במצפן הרשמי.';return}
+  delete $('#restore').dataset.sure;if(await loadOfficial())$('#restoreState').textContent='✓ המצפן הרשמי שוחזר'};
+document.querySelectorAll('input[data-area]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];inp.value='';if(!f)return;const k=inp.dataset.area;$('#n-'+k).textContent='קורא…';
+  try{$('#c-'+k).value=await readFile(f);counts();saveCompass()}catch(e){$('#n-'+k).textContent=e.message}});
+if(compass)fillCompass();else loadOfficial();
 
-// ---------- file reading ----------
+// file reading
 const loaded={};
 function load(src){return loaded[src]||(loaded[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('טעינת רכיב הקריאה נכשלה'));document.head.appendChild(s)}))}
 async function readFile(f){
   const n=f.name.toLowerCase();
-  if(n.endsWith('.docx')){
-    await load('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');
-    return (await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value.trim();
-  }
+  if(n.endsWith('.docx')){await load('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');return (await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value.trim()}
   if(n.endsWith('.pdf')){
-    const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
-    await load(base+'pdf.min.js');await load(base+'pdf.worker.min.js');
-    if(!window.pdfjsWorker&&window['pdfjs-dist/build/pdf.worker'])window.pdfjsWorker=window['pdfjs-dist/build/pdf.worker'];
+    const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';await load(base+'pdf.min.js');
     const lib=window['pdfjs-dist/build/pdf'];lib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';
     const doc=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;const out=[];
     for(let i=1;i<=doc.numPages;i++){const tc=await(await doc.getPage(i)).getTextContent();out.push(tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join(''))}
-    const t=out.join('\n\n').trim();if(!t)throw new Error('לא נמצא טקסט ב-PDF (ייתכן שהוא סרוק)');return t;
-  }
-  if(n.endsWith('.doc'))throw new Error('קובץ ‎.doc ישן: שמרי אותו כ-‎.docx או PDF');
+    const t=out.join('\n\n').replace(/[‪-‮‎‏]/g,'').trim();if(!t)throw new Error('לא נמצא טקסט ב-PDF (ייתכן שהוא סרוק)');return t}
+  if(n.endsWith('.doc'))throw new Error('קובץ ‎.doc ישן: שמרו אותו כ-‎.docx או PDF');
   return (await f.text()).trim();
 }
 
-// ---------- ask Claude ----------
-function parseJSON(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('no json');return JSON.parse(t.slice(a,b+1))}
-function errMsg(e){if(e&&e.code==='rate_limited')return 'יותר מדי בקשות ברצף. המתיני דקה ונסי שוב.';if(e&&e.code==='not_granted')return 'הגישה ל-Claude לא אושרה בתצוגה זו.';if(e&&e.name==='AbortError'||e&&e.code==='aborted')return 'הניתוח בוטל.';return 'הבקשה נכשלה: '+(e&&e.message||'שגיאה לא ידועה')}
-
-$('#fullCompass').onchange=async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;const p=$('#splitProg');
-  if(!sample){p.innerHTML='<div class="warn">החלוקה האוטומטית אינה זמינה בתצוגה זו. הדביקי כל תחום ידנית.</div>';return}
-  p.innerHTML='<div class="card prog" style="margin-bottom:16px"><span class="spin"></span><span id="spTxt">קורא את הקובץ…</span></div>';
-  try{
-    const text=await readFile(f);$('#spTxt').textContent='מחלק את המצפן לתחומים…';
-    const prompt=`לפניך מסמך "מצפן" לבחינת ההתמחות בפסיכולוגיה חינוכית. חלק/י אותו לארבעה חלקים: תחום מערכתי, תחום דיאגנוסטי (אבחון), תחום טיפולי, ועקרונות משותפים/כלליים.
-העתק/י את הטקסט המקורי כלשונו ככל האפשר, בלי לקצר, בלי לסכם ובלי להוסיף. שמור/י על מספור ורשימות. חלק שאין לו תוכן יהיה מחרוזת ריקה.
-החזר/י JSON בלבד, בלי טקסט נוסף: {"systemic":"...","diagnostic":"...","therapy":"...","general":"..."}
-
-המסמך:
-<<<
-${text.slice(0,150000)}
->>>`;
-    const r=await sample(prompt,{modelTier:'default',onText:({text})=>{$('#spTxt').textContent='מחלק את המצפן לתחומים… '+text.length.toLocaleString('he-IL')+' תווים'}});
-    const j=parseJSON(r.text);
-    for(const k of keys){if(typeof j[k]==='string'&&j[k].trim()){$('#c-'+k).value=j[k].trim();dirty.add(k)}}
-    counts();await saveCompass();
-    p.innerHTML='<div class="card" style="margin-bottom:16px">✓ המצפן חולק לתחומים ונשמר. כדאי לעבור על כל תחום ולוודא שלא חסר דבר.</div>';
-  }catch(err){p.innerHTML='<div class="warn">'+esc(err&&err.code?errMsg(err):(err.message==='no json'?'לא הצלחתי לחלק את המסמך. נסי להדביק כל תחום ידנית.':errMsg(err)))+'</div>'}
-};
-
-async function loadOfficial(){
-  try{const j=await (await fetch('compass-2026.json')).json();
-    for(const k of keys){if(typeof j[k]==='string'){$('#c-'+k).value=j[k];dirty.add(k)}}
-    counts();await saveCompass();$('#splitProg').innerHTML='<div class="card" style="margin-bottom:16px">✓ נטען המצפן הרשמי לבחינות ההתמחות, קיץ 2026.</div>'}
-  catch{$('#splitProg').innerHTML='<div class="warn">טעינת המצפן הרשמי נכשלה.</div>'}}
-$('#loadOfficial').onclick=loadOfficial;
-
-// ---------- cases list ----------
+// cases list
 function renderList(){
   const L=$('#caseList');
-  if(!cases.length){L.innerHTML='<div class="empty">עוד אין מקרים. לחצי על "מקרה חדש" כדי להעלות את המקרה הראשון.</div>';return}
-  L.innerHTML=cases.map(c=>{const a=AREAS[c.area]||AREAS.systemic;return `<button class="item" style="--c:${a.c}" data-id="${esc(c.id)}" aria-current="${c.id===selId}">
-  <b>${esc(c.title)}</b><span class="meta">${esc(c.examinee)} · ${a.name} · ${c.analysis?'נותח':'טרם נותח'}</span></button>`}).join('');
+  if(!cases.length){L.innerHTML='<div class="empty">עוד אין מקרים. לחצו על "מקרה חדש".</div>';return}
+  L.innerHTML=cases.map(c=>{const a=AREAS[c.area]||AREAS.systemic;return `<button class="item" style="--c:${a.c}" data-id="${esc(c.id)}" aria-current="${c.id===selId}"><b>${esc(c.title)}</b><span class="meta">${esc(c.examinee)} · ${a.name} · ${c.analysis?'נותח':'טרם נותח'}</span></button>`}).join('');
   L.querySelectorAll('.item').forEach(b=>b.onclick=()=>{selId=b.dataset.id;qFilter='';renderList();renderCase()});
 }
-function casesRef(){return db.doc(`data/users/${uid}/profile`).collection('cases')}
 
-// ---------- case view ----------
+// prompt
+function buildPrompt(c,o){const a=AREAS[c.area];
+return `את/ה פסיכולוג/ית חינוכי/ת מומחה/ית ומדריך/ה ותיק/ה, המשמש/ת כבוחן/ת בבחינת ההתמחות בפסיכולוגיה חינוכית בישראל. לפניך "המצפן" — קריטריוני ההערכה שהבוחנים פועלים לפיהם — ומקרה בתחום ה${a.name} שנבחן/ת הגיש/ה לקראת הבחינה.
+
+== המצפן: תחום ${a.name} ==
+${compass?.[c.area]||'(לא הוזן מצפן לתחום זה — הסתמך/י על הסטנדרטים המקובלים, וציין/י זאת)'}
+
+== עקרונות משותפים ==
+${compass?.general||'(לא הוזנו)'}
+
+== המקרה (נבחן/ת: ${c.examinee}; כותרת: ${c.title}) ==
+<<<
+${c.text}
+>>>
+
+המשימה:
+1. סכם/י את המקרה בקצרה.
+2. הערך/י את המקרה מול כל קריטריון במצפן: מתקיים, חלקי או חסר, עם עדות קונקרטית מהטקסט. אל תמציא/י פרטים; אם מידע חסר — ציין/י זאת.
+3. תן/י הערכה כוללת לפי שיטת הרמזור של המצפן: ירוק (עובר בגדול), צהוב (לבטים לכאן ולכאן), אדום (לא עובר), ונמק/י בהפניה לסעיפי הרמזור של התחום. ציין/י חוזקות, פערים ונקודות שבוחן/ת יבקש/תבקש לבדוק. זכור/י שהמצפן מדגיש את תהליך החשיבה והנימוק ולא "תשובה נכונה", ושחלק מהפערים ניתנים לבירור רק בשיחה — סמן/י אותם ככאלה.
+4. נסח/י בדיוק ${o.n} שאלות בוחנת בעברית, בקול ישיר אל הנבחן/ת, ספציפיות למקרה ומעוגנות בקריטריון מהמצפן (שאלות הדוגמה במצפן הן השראה בלבד). גוון/י בין הסוגים: ${KINDS.join(', ')}. דגש: ${o.f}.${o.x?' הנחיה נוספת: '+o.x:''}
+   לכל שאלה: מה היא בודקת, מה מאפיין תשובה טובה, ו-1-2 שאלות המשך.
+
+החזר/י את כל התשובה כבלוק JSON אחד תקין בלבד, בלי שום טקסט לפניו או אחריו, במבנה:
+{"summary":"","overall":{"rating":"ירוק|צהוב|אדום","text":""},"criteria":[{"name":"","status":"מתקיים|חלקי|חסר","evidence":"","note":""}],"strengths":[""],"gaps":[""],"questions":[{"q":"","criterion":"","kind":"${KINDS.join('|')}","why":"","expected":"","followups":[""]}]}`}
+
+// case view
 function renderCase(){
   const V=$('#caseView'),c=cases.find(x=>x.id===selId);
-  if(!c){V.innerHTML='<div class="empty">בחרי מקרה מהרשימה, או הוסיפי מקרה חדש.</div>';return}
-  const a=AREAS[c.area]||AREAS.systemic,hasComp=(compass[c.area]||'').trim();
-  V.innerHTML=`<div class="case card" style="--c:${a.c}">
+  if(!c){V.innerHTML='<div class="empty">בחרו מקרה מהרשימה, או הוסיפו מקרה חדש.</div>';return}
+  const a=AREAS[c.area]||AREAS.systemic,o=c.opts||{};
+  V.innerHTML=`<div class="case card">
   <div class="row" style="justify-content:space-between"><span class="chip" style="color:${a.c}">${a.name}</span><span class="meta">${esc(c.examinee)} · ${new Date(c.createdAt).toLocaleDateString('he-IL')}</span></div>
   <h2 style="margin:10px 0 12px">${esc(c.title)}</h2>
   <details><summary style="cursor:pointer;font-weight:600;min-height:32px">טקסט המקרה (${(c.text||'').length.toLocaleString('he-IL')} תווים)</summary><div class="casetext">${esc(c.text)}</div></details>
   <div class="row" style="margin-top:12px"><button class="btn" id="editC">עריכה</button><button class="btn" id="delC">מחיקה</button><span id="delAsk"></span></div>
   </div>
   <div class="card" style="margin-top:16px">
-  <h3 style="font-size:19px;margin-bottom:6px">ניתוח ושאלות בוחנת</h3>
-  ${hasComp?'':`<div class="warn">המצפן לתחום ה${a.name} ריק. הניתוח יעבוד, אבל יהיה מדויק יותר אחרי שתזיני אותו בלשונית "המצפן".</div>`}
-  <div class="opts">
-   <div><label for="oN">מספר שאלות</label><select id="oN">${[6,8,10,12,15].map(n=>`<option ${n===(c.opts?.n||10)?'selected':''}>${n}</option>`).join('')}</select></div>
-   <div><label for="oF">דגש</label><select id="oF">${['מאוזן','העמקה מושגית ותיאורטית','אתגור ועימות עם החלטות','רפלקציה ועמדה אישית'].map(f=>`<option ${f===c.opts?.f?'selected':''}>${f}</option>`).join('')}</select></div>
-   <div><label for="oX">הנחיה נוספת (אופציונלי)</label><input id="oX" value="${esc(c.opts?.x||'')}" placeholder="למשל: להתמקד בעבודה עם ההורים"></div>
+  <h3 style="font-size:19px">ניתוח ושאלות בוחנת</h3>
+  <div class="opts" style="margin-top:6px">
+   <div><label for="oN">מספר שאלות</label><select id="oN">${[6,8,10,12,15].map(n=>`<option ${n===(o.n||10)?'selected':''}>${n}</option>`).join('')}</select></div>
+   <div><label for="oF">דגש</label><select id="oF">${['מאוזן','העמקה מושגית ותיאורטית','אתגור ועימות עם החלטות','רפלקציה ועמדה אישית'].map(f=>`<option ${f===o.f?'selected':''}>${f}</option>`).join('')}</select></div>
+   <div><label for="oX">הנחיה נוספת</label><input id="oX" value="${esc(o.x||'')}" placeholder="אופציונלי"></div>
   </div>
-  <div class="row" style="margin-top:14px"><button class="btn pri" id="run" ${sample?'':'disabled'}>${c.analysis?'ניתוח מחדש':'ניתוח המקרה וניסוח שאלות'}</button>${sample?'':'<span class="meta">הניתוח אינו זמין בתצוגה זו</span>'}</div>
-  <div id="prog"></div>
-  </div>
+  <div class="steps">
+   <div class="step"><h4>1. העתקת הבקשה</h4><div class="row"><button class="btn pri" id="copyP">העתקת הבקשה</button><span class="meta" id="copyPState"></span></div>
+    <details style="margin-top:8px"><summary class="meta" style="cursor:pointer">הצגת הבקשה (להעתקה ידנית)</summary><textarea id="promptBox" readonly></textarea></details></div>
+   <div class="step"><h4>2. הדבקה ושליחה ב-Claude</h4><a class="btn ink" href="https://claude.ai/new" target="_blank" rel="noopener">פתיחת Claude ↗</a></div>
+   <div class="step"><h4>3. הדבקת התשובה של Claude</h4><textarea id="answer" placeholder="העתיקו לכאן את כל התשובה של Claude"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn pri" id="showA">הצגת הניתוח</button><span class="meta" id="ansState"></span></div></div>
+  </div></div>
   <div id="result"></div>`;
+  const opts=()=>({n:+$('#oN').value,f:$('#oF').value,x:$('#oX').value.trim()});
+  const refresh=()=>{$('#promptBox').value=buildPrompt(c,opts())};refresh();
+  ['#oN','#oF','#oX'].forEach(s=>$(s).addEventListener('change',refresh));
+  $('#copyP').onclick=async()=>{refresh();c.opts=opts();saveCases();
+    try{await navigator.clipboard.writeText($('#promptBox').value);$('#copyPState').textContent='✓ הועתק. עכשיו פתחו את Claude והדביקו.'}
+    catch{$('#copyPState').textContent='ההעתקה האוטומטית נחסמה: פתחו את "הצגת הבקשה" והעתיקו ידנית.';$('#promptBox').closest('details').open=true;$('#promptBox').select()}};
+  $('#showA').onclick=()=>{const t=$('#answer').value.trim();if(!t){$('#ansState').textContent='הדביקו קודם את התשובה.';return}
+    let A;try{const i=t.indexOf('{'),j=t.lastIndexOf('}');A=JSON.parse(t.slice(i,j+1));if(!A.questions&&!A.overall)throw 0}catch{A={raw:t};$('#ansState').textContent='התשובה לא במבנה הצפוי, ולכן היא מוצגת כטקסט.'}
+    c.analysis=A;c.analyzedAt=Date.now();saveCases();renderList();renderResult(c);$('#answer').value='';$('#result').scrollIntoView({behavior:'smooth'})};
   $('#editC').onclick=()=>openForm(c);
   $('#delC').onclick=()=>{$('#delAsk').innerHTML='<span class="meta">למחוק לצמיתות?</span> <button class="btn" id="delYes" style="border-color:var(--no);color:var(--no)">כן, למחוק</button>';
-    $('#delYes').onclick=async()=>{try{await casesRef().doc(c.id).delete();selId=null}catch{status('המחיקה נכשלה')}}};
-  $('#run').onclick=()=>analyze(c);
-  if(running&&running.id===c.id)showProg(running.len);
+    $('#delYes').onclick=()=>{cases=cases.filter(x=>x.id!==c.id);saveCases();selId=cases[0]?.id||null;renderList();renderCase()}};
   renderResult(c);
-}
-
-function showProg(len){$('#prog').innerHTML=`<div class="prog"><span class="spin"></span><span>מנתחת את המקרה מול המצפן… ${len?len.toLocaleString('he-IL')+' תווים':''}</span><button class="btn" id="stop">עצירה</button></div>`;$('#stop').onclick=()=>running&&running.ctl.abort()}
-
-async function analyze(c){
-  if(running)return;
-  const opts={n:+$('#oN').value,f:$('#oF').value,x:$('#oX').value.trim()};const a=AREAS[c.area];
-  const prompt=`את/ה פסיכולוג/ית חינוכי/ת מומחה/ית ומדריך/ה ותיק/ה, המשמש/ת כבוחן/ת בבחינת ההתמחות בפסיכולוגיה חינוכית בישראל. לפניך "המצפן" — קריטריוני ההערכה שהבוחנים פועלים לפיהם — ומקרה בתחום ה${a.name} שנבחן/ת הגיש/ה לקראת הבחינה.
-
-== המצפן: תחום ${a.name} ==
-${(compass[c.area]||'(לא הוזן מצפן לתחום זה — הסתמך/י על הסטנדרטים המקובלים בתחום ה'+a.name+' בפסיכולוגיה חינוכית, וציין/י זאת)').slice(0,60000)}
-
-== עקרונות משותפים ==
-${(compass.general||'(לא הוזנו)').slice(0,20000)}
-
-== המקרה (נבחן/ת: ${c.examinee}; כותרת: ${c.title}) ==
-<<<
-${(c.text||'').slice(0,120000)}
->>>
-
-המשימה:
-1. סכם/י את המקרה בקצרה.
-2. הערך/י את המקרה מול כל קריטריון במצפן: האם מתקיים, מתקיים חלקית או חסר, עם עדות קונקרטית מהטקסט. אל תמציא/י פרטים שאינם בטקסט; אם מידע חסר — ציין/י שהוא חסר.
-3. תן/י הערכה מקצועית כוללת לפי שיטת הרמזור של המצפן: ירוק (עובר בגדול), צהוב (לבטים לכאן ולכאן), אדום (לא עובר) — ונמק/י אותה בהפניה לסעיפי הרמזור של התחום. ציין/י חוזקות, פערים, ונקודות שבוחן/ת יבקש/תבקש לבדוק. זכור/י שהמצפן מדגיש את תהליך החשיבה והנימוק של הנבחן ולא 'תשובה נכונה' אחת, ושחלק מהפערים ניתנים לבירור רק בשיחה — סמן/י אותם ככאלה.
-   השתמש/י בשאלות הלדוגמה שבמצפן כהשראה, אך נסח/י שאלות ספציפיות למקרה הזה.
-4. נסח/י בדיוק ${opts.n} שאלות בוחנת בעברית, בקול ישיר אל הנבחן/ת, הנשענות על המקרה הספציפי ומעוגנות בקריטריון מהמצפן. גוון/י בין סוגי השאלות: ${KINDS.join(', ')}. דגש מבוקש: ${opts.f}.${opts.x?' הנחיה נוספת: '+opts.x:''}
-   לכל שאלה: למה היא נשאלת (מה היא בודקת), מה מאפיין תשובה טובה, ו-1-2 שאלות המשך.
-
-החזר/י JSON תקין בלבד, בלי שום טקסט לפניו או אחריו, במבנה:
-{"summary":"","overall":{"rating":"ירוק|צהוב|אדום","text":""},"criteria":[{"name":"","status":"מתקיים|חלקי|חסר","evidence":"","note":""}],"strengths":[""],"gaps":[""],"questions":[{"q":"","criterion":"","kind":"${KINDS.join('|')}","why":"","expected":"","followups":[""]}]}`;
-  const ctl=new AbortController();running={id:c.id,ctl,len:0};showProg(0);$('#run').disabled=true;
-  try{
-    const r=await sample(prompt,{modelTier:'complex',signal:ctl.signal,onText:({text})=>{running.len=text.length;if(selId===c.id&&$('#prog'))showProg(text.length)}});
-    let analysis;try{analysis=parseJSON(r.text)}catch{analysis={raw:r.text}}
-    running=null;
-    await casesRef().doc(c.id).update({analysis,opts,analyzedAt:Date.now()});
-  }catch(e){running=null;if(selId===c.id&&$('#prog'))$('#prog').innerHTML='<div class="warn" style="margin-top:12px">'+esc(errMsg(e))+'</div>';if($('#run'))$('#run').disabled=false}
 }
 
 function renderResult(c){
   const R=$('#result'),A=c.analysis;if(!A){R.innerHTML='';return}
   if(A.raw){R.innerHTML=`<section class="res card"><h3>תוצאת הניתוח</h3><pre>${esc(A.raw)}</pre></section>`;return}
   const st={'מתקיים':'var(--ok)','חלקי':'var(--part)','חסר':'var(--no)'};
-  const rc={'ירוק':'var(--ok)','צהוב':'var(--part)','אדום':'var(--no)','חזק':'var(--ok)','סביר':'var(--sys)','גבולי':'var(--part)','חלש':'var(--no)'}[A.overall?.rating]||'var(--acc)';
+  const rc={'ירוק':'var(--ok)','צהוב':'var(--part)','אדום':'var(--no)'}[A.overall?.rating]||'var(--acc)';
   const qs=(A.questions||[]).map((q,i)=>({...q,i:i+1}));const shown=qs.filter(q=>!qFilter||q.kind===qFilter);
   const kindsHere=[...new Set(qs.map(q=>q.kind).filter(Boolean))];
   const kc=k=>({'הבהרה':'var(--sys)','העמקה':'var(--thr)','אתגור':'var(--no)','רפלקציה':'var(--dia)','אינטגרציה':'var(--ok)'}[k]||'var(--mute)');
+  const L=x=>Array.isArray(x)?x:[];
   R.innerHTML=`<section class="res">
   <h3>הערכה מקצועית</h3>
-  <div class="card verdict" style="border-inline-start-color:${rc}"><div class="big" style="color:${rc}">${A.overall?.rating&&/ירוק|צהוב|אדום/.test(A.overall.rating)?'רמזור ':''}${esc(A.overall?.rating||'—')}</div><div><p style="margin:0 0 8px">${esc(A.overall?.text)}</p><p class="meta" style="margin:0">${esc(A.summary)}</p></div></div>
+  <div class="card verdict" style="border-inline-start-color:${rc}"><div class="big" style="color:${rc}">${/ירוק|צהוב|אדום/.test(A.overall?.rating||'')?'רמזור ':''}${esc(A.overall?.rating||'—')}</div><div><p style="margin:0 0 8px">${esc(A.overall?.text)}</p><p class="meta" style="margin:0">${esc(A.summary)}</p></div></div>
   <h3>מול קריטריוני המצפן</h3>
-  <div class="card" style="padding:6px 12px"><table class="stack"><thead><tr><th>קריטריון</th><th>סטטוס</th><th>עדות מהמקרה</th><th>הערת בוחנת</th></tr></thead><tbody>
-  ${(A.criteria||[]).map(k=>`<tr><td><b>${esc(k.name)}</b></td><td><span class="chip" style="color:${st[k.status]||'var(--mute)'}">${esc(k.status)}</span></td><td>${esc(k.evidence)}</td><td>${esc(k.note)}</td></tr>`).join('')}
+  <div class="card" style="padding:6px 12px"><table class="stack"><thead><tr><th>קריטריון</th><th>סטטוס</th><th>עדות מהמקרה</th><th>הערת בוחן/ת</th></tr></thead><tbody>
+  ${L(A.criteria).map(k=>`<tr><td><b>${esc(k.name)}</b></td><td><span class="chip" style="color:${st[k.status]||'var(--mute)'}">${esc(k.status)}</span></td><td>${esc(k.evidence)}</td><td>${esc(k.note)}</td></tr>`).join('')}
   </tbody></table></div>
   <div class="two" style="margin-top:16px">
-   <div class="card"><h3 style="margin:0;color:var(--ok)">חוזקות</h3><ul>${(A.strengths||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
-   <div class="card"><h3 style="margin:0;color:var(--no)">פערים ונקודות לבדיקה</h3><ul>${(A.gaps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+   <div class="card"><h3 style="margin:0;color:var(--ok)">חוזקות</h3><ul>${L(A.strengths).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+   <div class="card"><h3 style="margin:0;color:var(--no)">פערים ונקודות לבדיקה</h3><ul>${L(A.gaps).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
   </div>
   <div class="row" style="justify-content:space-between;margin:24px 0 10px"><h3 style="margin:0">שאלות בוחנת (${qs.length})</h3><span class="row"><button class="btn" id="copyQ">העתקת השאלות</button><span class="meta" id="copied"></span></span></div>
   <div class="row filters" style="margin-bottom:12px"><button class="btn" aria-pressed="${!qFilter}" data-k="">הכול</button>${kindsHere.map(k=>`<button class="btn" aria-pressed="${qFilter===k}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>
   ${shown.map(q=>`<div class="card q" style="--c:${kc(q.kind)}">
    <div class="row"><span class="meta">שאלה ${q.i}</span><span class="chip" style="color:${kc(q.kind)}">${esc(q.kind)}</span>${q.criterion?`<span class="meta">· ${esc(q.criterion)}</span>`:''}</div>
    <p class="qt">${esc(q.q)}</p>
-   ${q.followups?.length?`<div class="meta"><b>המשך:</b> ${q.followups.map(esc).join(' · ')}</div>`:''}
+   ${L(q.followups).length?`<div class="meta"><b>המשך:</b> ${L(q.followups).map(esc).join(' · ')}</div>`:''}
    <details><summary>מה השאלה בודקת ומה מאפיין תשובה טובה</summary><p style="margin:6px 0"><b>למה לשאול:</b> ${esc(q.why)}</p><p style="margin:6px 0"><b>תשובה טובה:</b> ${esc(q.expected)}</p></details>
   </div>`).join('')}
-  <p class="meta">נותח ב-${new Date(c.analyzedAt).toLocaleString('he-IL')} · ההערכה היא כלי עזר לבוחנת ואינה מחליפה שיקול דעת מקצועי.</p>
-  </section>`;
+  <p class="meta">נותח ב-${new Date(c.analyzedAt).toLocaleString('he-IL')}</p></section>`;
   R.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{qFilter=b.dataset.k;renderResult(c)});
-  $('#copyQ').onclick=async()=>{const t=`${c.title} — ${c.examinee}\n\n`+qs.map(q=>`${q.i}. [${q.kind}] ${q.q}${q.followups?.length?'\n   המשך: '+q.followups.join(' / '):''}`).join('\n\n');
+  $('#copyQ').onclick=async()=>{const t=`${c.title} — ${c.examinee}\n\n`+qs.map(q=>`${q.i}. [${q.kind}] ${q.q}${L(q.followups).length?'\n   המשך: '+q.followups.join(' / '):''}`).join('\n\n');
     try{await navigator.clipboard.writeText(t);$('#copied').textContent='הועתק'}catch{$('#copied').textContent='ההעתקה נחסמה'}};
 }
 
-// ---------- case form ----------
+// form
 function openForm(c){editId=c?c.id:null;$('#mTitle').textContent=c?'עריכת מקרה':'מקרה חדש';
   $('#fExaminee').value=c?.examinee||'';$('#fArea').value=c?.area||'systemic';$('#fTitle').value=c?.title||'';$('#fText').value=c?.text||'';$('#fFileState').textContent='‎.docx · PDF · טקסט';
   $('#modal').classList.add('on');$('#fExaminee').focus()}
@@ -367,34 +331,20 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeForm()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeForm()});
 $('#fFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#fFileState').textContent='קורא…';
   try{$('#fText').value=await readFile(f);$('#fFileState').textContent='✓ '+f.name;if(!$('#fTitle').value)$('#fTitle').value=f.name.replace(/\.[^.]+$/,'')}catch(err){$('#fFileState').textContent=err.message}};
-$('#caseForm').onsubmit=async e=>{e.preventDefault();
-  if(!db||!uid){status('אין חיבור לאחסון — לא ניתן לשמור מקרים בתצוגה זו.');return}
-  const body={examinee:$('#fExaminee').value.trim(),area:$('#fArea').value,title:$('#fTitle').value.trim(),text:$('#fText').value.slice(0,180000)};
-  $('#saveCase').disabled=true;
-  try{if(editId){await casesRef().doc(editId).update(body)}else{const ref=await casesRef().add({...body,createdAt:Date.now()});selId=ref.id}closeForm()}
-  catch(err){status(err&&err.code==='quota_exceeded'?'האחסון מלא — מחקי מקרים ישנים ונסי שוב.':'השמירה נכשלה. נסי שוב.')}
-  $('#saveCase').disabled=false};
+$('#caseForm').onsubmit=e=>{e.preventDefault();
+  const body={examinee:$('#fExaminee').value.trim(),area:$('#fArea').value,title:$('#fTitle').value.trim(),text:$('#fText').value};
+  if(editId){Object.assign(cases.find(c=>c.id===editId),body)}else{const c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),createdAt:Date.now(),...body};cases.unshift(c);selId=c.id}
+  saveCases();closeForm();renderList();renderCase()};
 
-// ---------- connect ----------
-(async()=>{
-  if(!window.claude){status('האחסון והניתוח זמינים רק כשהעמוד פתוח ב-Claude.');$('#caseList').innerHTML='<div class="empty">אין חיבור לאחסון.</div>';return}
-  const [d,u,s]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('sample')]);
-  db=d;sample=s;try{uid=u?await u.id():null}catch{uid=null}
-  renderCase();
-  if(!db||!uid){status('יש להתחבר לחשבון כדי לשמור את המצפן והמקרים.');$('#caseList').innerHTML='<div class="empty">אין חיבור לאחסון.</div>';return}
-  let t=setTimeout(()=>status('הנתונים עדיין לא נטענו — ייתכן שיש בעיית חיבור.'),10000);
-  db.doc(`data/users/${uid}/compass`).onSnapshot(snap=>{
-    if(!snap.exists&&!snap.metadata.fromCache&&!loadedOnce){loadedOnce=true;loadOfficial();return}
-    if(snap.exists){const d=snap.data();for(const k of keys){if(!dirty.has(k)&&document.activeElement!==$('#c-'+k)){compass[k]=d[k]||'';$('#c-'+k).value=compass[k]}}counts();if(selId)renderCase()}
-  },()=>{});
-  casesRef().orderBy('createdAt','desc').onSnapshot(snap=>{
-    if(!snap.metadata.fromCache){clearTimeout(t);status('')}
-    cases=snap.docs.map(d=>({id:d.id,...d.data()}));
-    if(selId&&!cases.find(c=>c.id===selId))selId=null;
-    if(!selId&&cases.length&&innerWidth>900)selId=cases[0].id;
-    renderList();renderCase();
-  },e=>{clearTimeout(t);status('טעינת המקרים נכשלה.')});
-})();
+// backup
+$('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),compass,cases},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);const d=new Date();a.download=`examiner-compass-backup-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}.json`;document.body.appendChild(a);a.click();a.remove();$('#bkState').textContent='✓ הגיבוי הורד'};
+$('#importFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const j=JSON.parse(await f.text());if(!Array.isArray(j.cases))throw 0;const have=new Set(cases.map(c=>c.id));const add=j.cases.filter(c=>c&&c.id&&!have.has(c.id));cases=[...add,...cases];saveCases();
+    if(j.compass){compass=j.compass;store.set('ec.compass',compass);fillCompass()}renderList();renderCase();$('#bkState').textContent=`✓ שוחזרו ${add.length} מקרים`}
+  catch{$('#bkState').textContent='הקובץ אינו גיבוי תקין'}};
+
+selId=cases[0]?.id||null;renderList();renderCase();
 }
 </script>
 </body>
